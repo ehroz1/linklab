@@ -62,7 +62,6 @@ a{color:#0F0A1A}a:hover{color:#0F0A1A}
 .ll .faq{display:grid;grid-template-columns:minmax(0,2.6fr) minmax(0,9.4fr);gap:24px 48px}
 .ll .qa{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 44px}
 .ll .q{padding-top:16px;border-top:2px solid #0F0A1A}
-.ll .foot{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:48px 80px;align-items:end}
 .ll .plan ul{list-style:none;margin:16px 0 22px;padding:0;display:flex;flex-direction:column;gap:9px}
 .ll .plan li{position:relative;padding-left:18px;font-size:16px;line-height:1.38}
 .ll .plan li::before{content:"";position:absolute;left:0;top:.52em;width:8px;height:8px;border-radius:50%;background:currentColor}
@@ -104,7 +103,7 @@ a{color:#0F0A1A}a:hover{color:#0F0A1A}
 .ll .down{display:flex;align-items:center;justify-content:center;flex:none;width:60px;box-sizing:border-box;border:2px solid #0F0A1A;border-radius:30px;color:#0F0A1A}
 .ll .btn{width:100%}.ll .plan .late{margin-top:16px}.ll .plans{gap:20px}.ll .plan.dark{margin-top:12px}
 .ll .who{grid-template-columns:76px minmax(0,1fr);gap:10px 16px}.ll .who>:first-child{grid-row:auto}.ll .who>h3{align-self:center}.ll .who>:last-child{grid-column:1 / -1}.ll .form,.ll .qa{grid-template-columns:minmax(0,1fr)}
-.ll .plans,.ll .goals,.ll .foot{grid-template-columns:minmax(0,1fr)}
+.ll .plans,.ll .goals{grid-template-columns:minmax(0,1fr)}
 .ll .steps li{padding-left:72px}
 }
 @media (min-width:641px) and (max-height:760px){
@@ -126,25 +125,14 @@ a{color:#0F0A1A}a:hover{color:#0F0A1A}
 .ll .logos{display:flex;align-items:flex-start;gap:6.5%;width:420px;max-width:100%}
 .ll .logos img{display:block;min-width:0;height:auto;flex:1000 1 0;width:0}
 .ll .logos img+img{flex-grow:1037;margin-top:1.38%}
-.ll .logos.low{width:340px;margin-bottom:14px}
 .ll .field::placeholder{color:#6E6B7B;opacity:1}
 @media (min-width:641px){.ll .acts{flex-wrap:nowrap;width:max-content}}
-@media (max-width:960px){.ll .foot{grid-template-columns:minmax(0,1fr);gap:36px}}
-.ll .foot{display:block}
-.ll .foot .brands{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:28px 40px}
-.ll .foot .logos.low{width:360px;margin:0}
-.ll .foot .finfo{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:24px 40px;margin-top:32px}
 .ll .err{display:block;margin-top:6px;font-size:14px;line-height:1.3;font-weight:500;color:#B42318}
 .ll .field[aria-invalid="true"]{border-color:#B42318;box-shadow:0 0 0 1px #B42318}
 .ll .goals.bad .goal{border-color:#B42318}
-.ll .foot{display:grid;grid-template-columns:minmax(0,1fr) 410px;grid-template-areas:"lock logos" "by info";align-items:center;gap:26px 40px}
-.ll .foot .brands,.ll .foot .finfo{display:contents}
-.ll .foot .lock{grid-area:lock}
-.ll .foot .logos.low{grid-area:logos;width:410px}
-.ll .foot .finfo>div:first-child{grid-area:by;align-self:start}
-.ll .foot .finfo>div:last-child{grid-area:info;align-self:start}
-@media (max-width:960px){.ll .foot{grid-template-columns:minmax(0,1fr);grid-template-areas:"lock" "by" "logos" "info";gap:20px}.ll .foot .logos.low{width:340px;margin-top:12px}}
 .ll .brand .lock{font-size:calc(var(--m) * .8)}
+.ll .foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:32px 60px}
+.ll .foot .lock{font-size:calc(var(--m) * .72)}
 
 [hidden]{display:none!important}
 html{scroll-behavior:smooth}</style>
@@ -415,15 +403,14 @@ html{scroll-behavior:smooth}</style>
 <footer class="dark" style="background: #0F0A1A; color: #FFFFFF">
 <div class="wrap" style="padding-top: clamp(40px, 3.6vw, 52px); padding-bottom: 26px">
 <div class="foot">
-<div class="brands">
+<div translate="no">
 <div class="lock" translate="no">
 <img loading="lazy" class="li" src="assets/li.webp" width="400" height="400" alt="" style="display: block; flex: none">
 <div class="hd mark" style="line-height: 0.76; letter-spacing: -0.022em">LinkLab</div>
 </div>
-<div class="logos low"><img src="assets/we.png" width="900" height="271" loading="lazy" alt="WE media group"><img src="assets/thetech.svg" width="6080" height="1401" loading="lazy" alt="The Tech"></div>
+<div style="margin-top: 14px; font-size: 20px; line-height: 1; font-weight: 600; letter-spacing: -0.01em">by WE Media</div>
 </div>
 <div class="finfo">
-<div style="font-size: 26px; line-height: 1; font-weight: 600; letter-spacing: -0.01em">by WE Media</div>
 <div style="display: flex; flex-direction: column; gap: 10px; font-size: 17px; line-height: 1.4">
 <p>Сайт WE&nbsp;Media Group: <a class="flink" href="https://wemedia.group">wemedia.group</a></p>
 <p style="display: flex; align-items: center; gap: 12px"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="#25D366" style="flex: none"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"></path></svg><span>WhatsApp отдела продаж: [вставить номер]</span></p>
