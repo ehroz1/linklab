@@ -347,10 +347,10 @@ html{scroll-behavior:smooth}</style>
 <fieldset class="full" style="border: 0; margin: 0; padding: 0; min-width: 0">
 <legend style="padding: 0; margin-bottom: 8px; font-size: 16px; font-weight: 700">Цель</legend>
 <div class="goals">
-<label class="goal"><input type="radio" name="goal" value="Инвесторы" required><span>Инвесторы</span></label>
-<label class="goal"><input type="radio" name="goal" value="B2B-клиенты"><span>B2B-клиенты</span></label>
-<label class="goal"><input type="radio" name="goal" value="Личный бренд"><span>Личный бренд</span></label>
-<label class="goal"><input type="radio" name="goal" value="Международный оффер или виза талантов"><span>Международный оффер или виза талантов</span></label>
+<label class="goal"><input type="checkbox" name="goal" value="Инвесторы"><span>Инвесторы</span></label>
+<label class="goal"><input type="checkbox" name="goal" value="B2B-клиенты"><span>B2B-клиенты</span></label>
+<label class="goal"><input type="checkbox" name="goal" value="Личный бренд"><span>Личный бренд</span></label>
+<label class="goal"><input type="checkbox" name="goal" value="Международный оффер или виза талантов"><span>Международный оффер или виза талантов</span></label>
 </div>
 </fieldset>
 <button class="btn b-mint b-form full" type="submit" style="width: 100%"><span>Получить <span class="nb">мини-аудит</span></span></button>
@@ -417,6 +417,9 @@ html{scroll-behavior:smooth}</style>
 document.querySelectorAll('.lang button').forEach(function(b){b.addEventListener('click',function(){
 document.querySelectorAll('.lang button').forEach(function(x){x.setAttribute('aria-pressed',String(x===b))})})});
 var f=document.querySelector('form.form');
+var g=[].slice.call(document.querySelectorAll('input[name="goal"]'));
+function need(){g[0].setCustomValidity(g.some(function(x){return x.checked})?'':'Выберите хотя бы один вариант')}
+g.forEach(function(x){x.addEventListener('change',need)});need();
 if(f)f.addEventListener('submit',function(e){e.preventDefault();
 document.getElementById('open').hidden=true;document.getElementById('sent').hidden=false;
 var c=document.getElementById('audit-card');if(c)c.scrollIntoView({block:'center'})});
